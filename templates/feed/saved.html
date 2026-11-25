@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Saved posts — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">Saved posts</h2>
+    {% for item in items %}
+      {% include "partials/_post_card.html" with post=item.post %}
+    {% empty %}
+      <div class="card empty">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></div>
+        <h3>No saved posts</h3>
+        <p class="small">Tap “Save” on any post to keep it here.</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

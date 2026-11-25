@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Posts — Admin{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout two">
+    <aside class="rail-left sticky">{% include "dashboard/_nav.html" %}</aside>
+    <main>
+      <div class="row between mb-2">
+        <h2 class="mb-0">Post moderation</h2>
+        <a href="?reported=1" class="btn btn-sm">Reported only</a>
+      </div>
+      <div class="card pad">
+        <table class="data">
+          <thead><tr><th>Post</th><th>Author</th><th>Created</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+          {% for p in posts %}
+            <tr>
+              <td style="max-width:320px"><a href="{% url 'feed:post_detail' p.pk %}">{{ p.content|default:"[media post]"|truncatechars:70 }}</a></td>
+              <td class="muted">{{ p.author.username }}</td>
+              <td class="muted">{{ p.created_at|naturaltime }}</td>
+              <td>{% if p.is_deleted %}<span class="pill bad">Removed</span>{% else %}<span class="pill ok">Live</span>{% endif %}</td>
+              <td>
+                <form method="post" action="{% url 'dashboard:moderate_post' p.pk %}">{% csrf_token %}
+                  <input type="hidden" name="action" value="{% if p.is_deleted %}restore{% else %}delete{% endif %}">
+                  <button class="btn btn-sm {% if not p.is_deleted %}btn-danger{% endif %}">{% if p.is_deleted %}Restore{% else %}Remove{% endif %}</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}" class="btn btn-ghost btn-block mt-2">Next page</a>{% endif %}
+    </main>
+  </div>
+</div>
+{% endblock %}

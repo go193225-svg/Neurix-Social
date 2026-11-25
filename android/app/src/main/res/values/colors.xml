@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="neurix_black">#08080D</color>
+    <color name="neurix_purple">#6C35D9</color>
+    <color name="neurix_purple_bright">#9B5CFF</color>
+    <color name="neurix_silver">#C6C6D1</color>
+    <color name="neurix_white">#FFFFFF</color>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Neurix" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/neurix_purple</item>
+        <item name="colorPrimaryVariant">@color/neurix_purple</item>
+        <item name="colorOnPrimary">@color/neurix_white</item>
+        <item name="colorSecondary">@color/neurix_purple_bright</item>
+        <item name="android:statusBarColor">@color/neurix_black</item>
+        <item name="android:navigationBarColor">@color/neurix_black</item>
+        <item name="android:windowBackground">@color/neurix_black</item>
+    </style>
+</resources>

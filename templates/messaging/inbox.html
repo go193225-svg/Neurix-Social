@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Messages — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell" style="padding-top:20px">
+  <div class="chat-shell">
+    <div class="chat-list">
+      <div class="chat-list-head">
+        <div class="row between mb-1">
+          <h3 class="mb-0">Messages</h3>
+          <button class="icon-btn" data-modal-open="#new-group" title="New group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <form action="{% url 'messaging:search' %}" method="get">
+          <input type="search" name="q" class="input" style="min-height:38px;height:38px" placeholder="Search messages…">
+        </form>
+      </div>
+      {% for item in conversations %}
+      <a href="{% url 'messaging:conversation' item.conversation.pk %}" class="convo-item">
+        {% if item.conversation.kind == 'group' %}
+          <div class="avatar md" style="display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800">
+            {{ item.conversation.display_title|first|upper }}
+          </div>
+        {% else %}
+          {% with o=item.conversation.other_user %}
+          <img src="{{ o.profile.avatar_url }}" class="avatar md" alt="">
+          {% endwith %}
+        {% endif %}
+        <div class="who">
+          <div class="row between">
+            <span class="name truncate">{{ item.conversation.display_title }}</span>
+            {% if item.last %}<span class="tiny faint">{{ item.last.created_at|naturaltime }}</span>{% endif %}
+          </div>
+          <div class="row between">
+            <span class="preview">{% if item.last %}{{ item.last.body|default:"📎 Attachment"|truncatechars:34 }}{% else %}No messages yet{% endif %}</span>
+            {% if item.unread %}<span class="pill purple" style="padding:0 7px">{{ item.unread }}</span>{% endif %}
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty" style="padding:40px 20px">
+        <p class="small">No conversations yet.</p>
+        <a href="{% url 'social:suggestions' %}" class="btn btn-sm btn-primary">Find people</a>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="chat-main" style="align-items:center;justify-content:center">
+      <div class="empty">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></div>
+        <h3>Your messages</h3>
+        <p class="small">Select a conversation, or start a new one from someone's profile.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="new-group">
+  <div class="modal">
+    <h3 class="mb-2">New group conversation</h3>
+    <form method="post" action="{% url 'messaging:create_group' %}">
+      {% csrf_token %}
+      <div class="field"><label>Group name</label><input type="text" name="title" class="input" required maxlength="120"></div>
+      <div class="field">
+        <label>Add people (user IDs)</label>
+        <input type="text" name="participants" class="input" placeholder="e.g. 2, 5, 9">
+        <div class="help">Enter comma-separated user IDs. You can also add people later.</div>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary grow">Create group</button>
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

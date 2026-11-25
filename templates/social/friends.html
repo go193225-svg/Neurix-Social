@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Friends — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">Friends</h2>
+
+    {% if incoming %}
+    <div class="card pad mb-2">
+      <div class="card-title">Friend requests ({{ incoming|length }})</div>
+      {% for r in incoming %}
+      <div class="person">
+        <a href="{% url 'accounts:profile' r.sender.username %}"><img src="{{ r.sender.profile.avatar_url }}" class="avatar md" alt=""></a>
+        <div class="who">
+          <a href="{% url 'accounts:profile' r.sender.username %}" class="name">{{ r.sender.display }}</a>
+          <div class="sub">@{{ r.sender.username }}</div>
+        </div>
+        <form method="post" action="{% url 'social:respond_request' r.pk 'accept' %}">{% csrf_token %}<button class="btn btn-primary btn-sm">Accept</button></form>
+        <form method="post" action="{% url 'social:respond_request' r.pk 'reject' %}">{% csrf_token %}<button class="btn btn-sm">Decline</button></form>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if outgoing %}
+    <div class="card pad mb-2">
+      <div class="card-title">Sent requests</div>
+      {% for r in outgoing %}
+      <div class="person">
+        <a href="{% url 'accounts:profile' r.receiver.username %}"><img src="{{ r.receiver.profile.avatar_url }}" class="avatar md" alt=""></a>
+        <div class="who">
+          <a href="{% url 'accounts:profile' r.receiver.username %}" class="name">{{ r.receiver.display }}</a>
+          <div class="sub">Pending</div>
+        </div>
+        <form method="post" action="{% url 'social:cancel_request' r.pk %}">{% csrf_token %}<button class="btn btn-sm">Cancel</button></form>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="card pad">
+      <div class="card-title">Your friends ({{ friends|length }})</div>
+      {% for f in friends %}
+      <div class="person">
+        <a href="{% url 'accounts:profile' f.username %}"><img src="{{ f.profile.avatar_url }}" class="avatar md" alt=""></a>
+        <div class="who">
+          <a href="{% url 'accounts:profile' f.username %}" class="name">{{ f.display }}</a>
+          <div class="sub">@{{ f.username }}</div>
+        </div>
+        <a href="{% url 'messaging:start_direct' f.username %}" class="btn btn-sm">Message</a>
+      </div>
+      {% empty %}
+      <p class="small faint mb-0">No friends yet. <a href="{% url 'social:suggestions' %}" style="color:var(--purple-bright)">Find people →</a></p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

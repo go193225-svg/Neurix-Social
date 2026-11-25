@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Post — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout two">
+    <aside class="rail-left sticky">
+      <a href="{% url 'feed:home' %}" class="btn btn-ghost btn-block">← Back to feed</a>
+    </aside>
+    <main>
+      {% include "partials/_post_card.html" with post=post %}
+
+      <div class="card pad mt-2">
+        <div class="card-title">All comments ({{ post.comment_count }})</div>
+        {% for c in comments %}
+          {% include "feed/_comment.html" with comment=c post=post %}
+        {% empty %}
+          <p class="small faint">No comments yet — be the first.</p>
+        {% endfor %}
+      </div>
+
+      {% if post.author == user %}
+      <div class="card pad mt-2">
+        <div class="card-title">Edit post</div>
+        <form method="post" action="{% url 'feed:edit_post' post.pk %}">
+          {% csrf_token %}
+          <div class="field">
+            <textarea name="content" class="input" rows="4" maxlength="5000">{{ post.content }}</textarea>
+          </div>
+          <div class="field">
+            <label>Privacy</label>
+            <select name="privacy" class="select">
+              <option value="public" {% if post.privacy == 'public' %}selected{% endif %}>Public</option>
+              <option value="friends" {% if post.privacy == 'friends' %}selected{% endif %}>Friends</option>
+              <option value="private" {% if post.privacy == 'private' %}selected{% endif %}>Only me</option>
+            </select>
+          </div>
+          <button class="btn btn-primary">Save changes</button>
+        </form>
+      </div>
+      {% endif %}
+    </main>
+  </div>
+</div>
+{% endblock %}

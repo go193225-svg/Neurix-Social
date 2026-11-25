@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}{{ page.name }} — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout two">
+    <aside class="rail-left sticky">
+      <div class="card pad">
+        <div class="card-title">Page</div>
+        <a href="{% url 'communities:pages' %}" class="rail-link">← All pages</a>
+        {% if is_admin %}<a href="{% url 'communities:page_insights' page.slug %}" class="rail-link">Insights</a>{% endif %}
+      </div>
+    </aside>
+    <main>
+      <div class="card" style="overflow:hidden">
+        <div style="height:180px;background:var(--grad-soft)">
+          {% if page.cover %}<img src="{{ page.cover.url }}" style="width:100%;height:100%;object-fit:cover" alt="">{% endif %}
+        </div>
+        <div class="pad">
+          <div class="row between wrap">
+            <div>
+              <h2 class="mb-1">{{ page.name }}</h2>
+              <div class="row wrap small muted" style="gap:12px">
+                {% if page.category %}<span class="pill purple">{{ page.category }}</span>{% endif %}
+                <span>{{ page.follower_count }} followers</span>
+                <span>Owner: {{ page.owner.display }}</span>
+              </div>
+            </div>
+            <form method="post" action="{% url 'communities:page_follow' page.slug %}">
+              {% csrf_token %}
+              <button class="btn {% if not is_following %}btn-primary{% endif %}">{% if is_following %}Following{% else %}Follow page{% endif %}</button>
+            </form>
+          </div>
+          {% if page.description %}<p class="mt-2 mb-0">{{ page.description }}</p>{% endif %}
+        </div>
+      </div>
+
+      {% if is_admin %}
+      <div class="card composer mt-2">
+        <form method="post" action="{% url 'communities:page_post' page.slug %}">
+          {% csrf_token %}
+          <div class="composer-top">
+            <img src="{{ user.profile.avatar_url }}" class="avatar md" alt="">
+            <textarea name="content" placeholder="Publish as {{ page.name }}…" maxlength="5000" rows="2"></textarea>
+          </div>
+          <div class="composer-actions"><div class="spacer"></div><button class="btn btn-primary btn-sm">Publish</button></div>
+        </form>
+      </div>
+      {% endif %}
+
+      {% for p in posts %}
+      <div class="card post mt-2">
+        <div class="post-head">
+          <img src="{{ p.author.profile.avatar_url }}" class="avatar md" alt="">
+          <div class="who">
+            <div class="name">{{ page.name }} <span class="tiny faint">· by {{ p.author.display }}</span></div>
+            <div class="meta">{{ p.created_at|naturaltime }}</div>
+          </div>
+          {% if is_admin %}
+          <form method="post" action="{% url 'communities:page_delete_post' page.slug p.pk %}" data-confirm="Delete this post?">
+            {% csrf_token %}<button class="icon-btn">✕</button>
+          </form>
+          {% endif %}
+        </div>
+        <div class="post-body">{{ p.content|linebreaksbr }}</div>
+      </div>
+      {% empty %}
+      <div class="card empty mt-2">
+        <h3>No posts yet</h3>
+        <p class="small">{% if is_admin %}Publish your first post above.{% else %}This page hasn't posted yet.{% endif %}</p>
+      </div>
+      {% endfor %}
+    </main>
+  </div>
+</div>
+{% endblock %}

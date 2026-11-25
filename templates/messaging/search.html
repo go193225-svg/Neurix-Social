@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Search messages — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <div class="row between mb-2">
+      <h2 class="mb-0">Search messages</h2>
+      <a href="{% url 'messaging:inbox' %}" class="btn btn-ghost btn-sm">Back</a>
+    </div>
+    <form method="get" class="mb-3">
+      <input type="search" name="q" value="{{ q }}" class="input" placeholder="Search your conversations…" autofocus>
+    </form>
+    <div class="card pad">
+      {% for m in results %}
+      <a href="{% url 'messaging:conversation' m.conversation.pk %}" class="person" style="display:flex">
+        <img src="{{ m.sender.profile.avatar_url }}" class="avatar md" alt="">
+        <div class="who">
+          <div class="name">{{ m.sender.display }} <span class="tiny faint">· {{ m.created_at|naturaltime }}</span></div>
+          <div class="sub">{{ m.body|truncatechars:90 }}</div>
+        </div>
+      </a>
+      {% empty %}
+      <p class="small faint mb-0">{% if q %}No messages matched “{{ q }}”.{% else %}Type a keyword to search.{% endif %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% load humanize %}
+<div class="comment" data-comment-id="{{ comment.pk }}">
+  <a href="{% url 'accounts:profile' comment.author.username %}">
+    <img src="{{ comment.author.profile.avatar_url }}" class="avatar sm" alt="">
+  </a>
+  <div class="comment-bubble">
+    <div class="row between">
+      <a href="{% url 'accounts:profile' comment.author.username %}" class="name">{{ comment.author.display }}</a>
+      <span class="tiny faint">{{ comment.created_at|naturaltime }}</span>
+    </div>
+    <div class="text">{{ comment.content|linebreaksbr }}</div>
+    {% if user.is_authenticated %}
+    <div class="row mt-1" style="gap:14px">
+      <button class="tiny faint" style="background:none;border:none;cursor:pointer;padding:0"
+              onclick="this.closest('.comment').querySelector('[data-reply-form]').classList.toggle('hidden')">Reply</button>
+      {% if comment.author == user or comment.post.author == user or user.is_owner %}
+      <button class="tiny faint" style="background:none;border:none;cursor:pointer;padding:0"
+              onclick="NX.post('/feed/comment/{{ comment.pk }}/delete/').then(()=>this.closest('.comment').remove())">Delete</button>
+      {% endif %}
+    </div>
+    <form class="comment-form mt-1 hidden" data-reply-form data-comment-form="{{ post.pk }}">
+      {% csrf_token %}
+      <input type="hidden" name="parent" value="{{ comment.pk }}">
+      <textarea name="content" rows="1" placeholder="Reply to {{ comment.author.display }}…" maxlength="2000"></textarea>
+      <button class="btn btn-primary btn-sm" type="submit">Reply</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% for r in comment.replies.all %}
+  {% if not r.is_deleted %}
+    <div style="margin-left:44px">{% include "feed/_comment.html" with comment=r post=post %}</div>
+  {% endif %}
+{% endfor %}

@@ -1,0 +1,16 @@
+{% for post in posts %}
+  {% include "partials/_post_card.html" with post=post %}
+{% empty %}
+  <div class="card empty">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg></div>
+    <h3>Your feed is waiting</h3>
+    <p class="small">Follow a few people or share your first post — this space fills up fast.</p>
+    <div class="row" style="justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="{% url 'social:suggestions' %}">Find people to follow</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'feed:explore' %}">Explore posts</a>
+    </div>
+  </div>
+{% endfor %}
+{% if page_obj.has_next %}
+<div data-infinite data-next="?page={{ page_obj.next_page_number }}{% if sort %}&sort={{ sort }}{% endif %}"></div>
+{% endif %}

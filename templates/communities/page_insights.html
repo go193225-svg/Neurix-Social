@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Insights — {{ page.name }}{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <div class="row between mb-2">
+      <h2 class="mb-0">{{ page.name }} — Insights</h2>
+      <a href="{% url 'communities:page_detail' page.slug %}" class="btn btn-ghost btn-sm">Back to page</a>
+    </div>
+    <div class="stat-grid mb-2">
+      <div class="card stat-card"><div class="k">Followers</div><div class="v">{{ followers }}</div></div>
+      <div class="card stat-card"><div class="k">Posts</div><div class="v">{{ posts }}</div></div>
+      <div class="card stat-card"><div class="k">Admins</div><div class="v">{{ admins|length }}</div></div>
+    </div>
+    <div class="card pad">
+      <div class="card-title">Page admins</div>
+      {% for a in admins %}
+      <div class="person">
+        <img src="{{ a.user.profile.avatar_url }}" class="avatar md" alt="">
+        <div class="who"><div class="name">{{ a.user.display }}</div><div class="sub">@{{ a.user.username }}</div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

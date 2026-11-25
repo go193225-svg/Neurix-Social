@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Story — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell" style="max-width:520px;padding-top:24px">
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="row" style="padding:14px 16px;gap:12px">
+      <img src="{{ story.author.profile.avatar_url }}" class="avatar md" alt="">
+      <div class="grow">
+        <a href="{% url 'accounts:profile' story.author.username %}" style="font-weight:700">{{ story.author.display }}</a>
+        <div class="tiny faint">{{ story.created_at|timesince }} ago · expires in {{ story.expires_at|timeuntil }}</div>
+      </div>
+      {% if story.author == user %}
+      <a href="{% url 'stories:viewers' story.pk %}" class="btn btn-sm">Viewers ({{ story.views.count }})</a>
+      {% endif %}
+    </div>
+    <div style="background:#000;display:grid;place-items:center;min-height:300px">
+      {% if story.media_type == 'video' %}
+        <video src="{{ story.file.url }}" controls autoplay playsinline style="width:100%;max-height:70vh"></video>
+      {% else %}
+        <img src="{{ story.file.url }}" alt="Story" style="width:100%;max-height:70vh;object-fit:contain">
+      {% endif %}
+    </div>
+    {% if story.caption %}<div style="padding:16px">{{ story.caption }}</div>{% endif %}
+    {% if user.is_authenticated and story.author != user %}
+    <div class="row" style="padding:14px 16px;gap:8px;border-top:1px solid var(--border)">
+      {% for e in "❤️😂😮😢👏🔥"|make_list %}{% endfor %}
+      <button class="btn btn-sm" onclick="NX.post('/stories/{{ story.pk }}/react/', {emoji:'❤️'}).then(()=>NX.toast('Reaction sent','success'))">❤️</button>
+      <button class="btn btn-sm" onclick="NX.post('/stories/{{ story.pk }}/react/', {emoji:'😂'}).then(()=>NX.toast('Reaction sent','success'))">😂</button>
+      <button class="btn btn-sm" onclick="NX.post('/stories/{{ story.pk }}/react/', {emoji:'😮'}).then(()=>NX.toast('Reaction sent','success'))">😮</button>
+      <button class="btn btn-sm" onclick="NX.post('/stories/{{ story.pk }}/react/', {emoji:'🔥'}).then(()=>NX.toast('Reaction sent','success'))">🔥</button>
+      <a href="{% url 'messaging:start_direct' story.author.username %}" class="btn btn-sm grow">Reply in chat</a>
+    </div>
+    {% endif %}
+  </div>
+  <a href="{% url 'feed:home' %}" class="btn btn-ghost btn-block mt-2">← Back to feed</a>
+</div>
+{% endblock %}

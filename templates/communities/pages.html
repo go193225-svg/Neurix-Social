@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Pages — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <div class="row between mb-2">
+      <h2 class="mb-0">Pages</h2>
+      <a href="{% url 'communities:page_create' %}" class="btn btn-primary btn-sm">Create page</a>
+    </div>
+    <form method="get" class="mb-3"><input type="search" name="q" value="{{ q }}" class="input" placeholder="Search pages…"></form>
+    <div class="feature-grid" style="margin:0">
+      {% for p in pages %}
+      <a href="{% url 'communities:page_detail' p.slug %}" class="card feature">
+        <h3 class="mb-1 truncate">{{ p.name }}</h3>
+        {% if p.category %}<span class="pill purple mb-1">{{ p.category }}</span>{% endif %}
+        <p class="small muted mb-1">{{ p.description|default:"No description yet."|truncatechars:110 }}</p>
+        <div class="tiny faint">{{ p.follower_count }} follower{{ p.follower_count|pluralize }}</div>
+      </a>
+      {% empty %}
+      <div class="card empty" style="grid-column:1/-1">
+        <h3>No pages yet</h3>
+        <p class="small">Create a page for your brand, project or community.</p>
+        <a href="{% url 'communities:page_create' %}" class="btn btn-primary btn-sm">Create page</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

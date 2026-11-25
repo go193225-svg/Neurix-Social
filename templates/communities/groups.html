@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Groups — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <div class="row between mb-2">
+      <h2 class="mb-0">Groups</h2>
+      <a href="{% url 'communities:group_create' %}" class="btn btn-primary btn-sm">Create group</a>
+    </div>
+    <form method="get" class="mb-3"><input type="search" name="q" value="{{ q }}" class="input" placeholder="Search groups…"></form>
+    <div class="feature-grid" style="margin:0">
+      {% for g in groups %}
+      <a href="{% url 'communities:group_detail' g.slug %}" class="card feature">
+        <div class="row between mb-1">
+          <h3 class="mb-0 truncate">{{ g.name }}</h3>
+          <span class="pill {% if g.privacy == 'private' %}warn{% else %}ok{% endif %}">{{ g.get_privacy_display }}</span>
+        </div>
+        <p class="small muted mb-1">{{ g.description|default:"No description yet."|truncatechars:110 }}</p>
+        <div class="tiny faint">{{ g.member_count }} member{{ g.member_count|pluralize }}</div>
+      </a>
+      {% empty %}
+      <div class="card empty" style="grid-column:1/-1">
+        <h3>No groups yet</h3>
+        <p class="small">Be the first to create a community.</p>
+        <a href="{% url 'communities:group_create' %}" class="btn btn-primary btn-sm">Create group</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

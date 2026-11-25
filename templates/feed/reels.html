@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Reels — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">Reels</h2>
+    <div class="reels-feed">
+      {% for post in reels %}
+        <div class="reel">
+          {% with m=post.media.first %}
+            {% if m %}<video src="{{ m.file.url }}" controls playsinline preload="metadata"></video>{% endif %}
+          {% endwith %}
+          <div class="reel-overlay">
+            <div class="row mb-1">
+              <img src="{{ post.author.profile.avatar_url }}" class="avatar sm" alt="">
+              <a href="{% url 'accounts:profile' post.author.username %}" style="font-weight:700">{{ post.author.display }}</a>
+            </div>
+            <p class="small mb-1">{{ post.content|truncatechars:160 }}</p>
+            <div class="row" style="gap:16px">
+              <button class="act" data-react="like" data-post="{{ post.pk }}" style="color:#fff;flex:0">❤️ {{ post.reactions.count }}</button>
+              <a class="act" href="{% url 'feed:post_detail' post.pk %}" style="color:#fff;flex:0">💬 {{ post.comment_count }}</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="card empty">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></div>
+          <h3>No reels yet</h3>
+          <p class="small">Upload a video post to see it here.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

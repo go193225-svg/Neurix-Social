@@ -1,0 +1,52 @@
+{% if user.is_authenticated %}
+<div class="card pad" style="padding:14px 16px;margin-bottom:18px">
+  <div class="stories">
+    <div class="story-item" data-modal-open="#story-modal">
+      <div class="story-add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:26px;height:26px"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+      <div class="label">Your story</div>
+    </div>
+    {% for g in groups %}
+      {% with first=g.stories.0 %}
+      <div class="story-item" data-story="{{ first.pk }}">
+        <div class="story-ring">
+          <img src="{{ g.author.profile.avatar_url }}" alt="{{ g.author.display }}">
+        </div>
+        <div class="label">{{ g.author.display }}</div>
+      </div>
+      {% endwith %}
+    {% endfor %}
+  </div>
+</div>
+
+<div class="modal-backdrop" id="story-modal">
+  <div class="modal">
+    <h3 class="mb-2">Create a story</h3>
+    <form method="post" action="{% url 'stories:create' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="field">
+        <label>Image or video</label>
+        <input type="file" name="file" accept="image/*,video/*" class="input" required>
+        <div class="help">Disappears automatically after 24 hours. Max 25 MB.</div>
+      </div>
+      <div class="field">
+        <label>Caption</label>
+        <input type="text" name="caption" class="input" maxlength="300" placeholder="Say something…">
+      </div>
+      <div class="field">
+        <label>Who can see it</label>
+        <select name="privacy" class="select">
+          <option value="public">Public</option>
+          <option value="friends">Friends</option>
+          <option value="private">Only me</option>
+        </select>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary grow">Publish story</button>
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}

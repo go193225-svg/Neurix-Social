@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Create page — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">Create a page</h2>
+    <form method="post" enctype="multipart/form-data" class="card pad">
+      {% csrf_token %}
+      <div class="field"><label>Page name</label><input type="text" name="name" class="input" required maxlength="120"></div>
+      <div class="field"><label>Category</label><input type="text" name="category" class="input" maxlength="60" placeholder="e.g. Technology, Music, Education"></div>
+      <div class="field"><label>Description</label><textarea name="description" class="input" rows="3" maxlength="1000"></textarea></div>
+      <div class="field"><label>Cover image</label><input type="file" name="cover" accept="image/*" class="input"></div>
+      <button class="btn btn-primary">Create page</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

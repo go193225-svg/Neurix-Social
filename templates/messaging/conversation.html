@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}{{ conversation.display_title }} — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell" style="padding-top:20px">
+  <div class="chat-shell">
+    <div class="chat-list">
+      <div class="chat-list-head">
+        <a href="{% url 'messaging:inbox' %}" class="btn btn-ghost btn-sm btn-block">← All conversations</a>
+      </div>
+      {% for p in conversation.participants.all %}
+      <a href="{% url 'accounts:profile' p.username %}" class="convo-item">
+        <img src="{{ p.profile.avatar_url }}" class="avatar md" alt="">
+        <div class="who">
+          <div class="name">{{ p.display }}</div>
+          <div class="preview">{% if p.is_online %}<span style="color:#5BE0A0">● online</span>{% else %}@{{ p.username }}{% endif %}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="chat-main">
+      <div class="chat-head">
+        {% if conversation.kind == 'group' %}
+          <div class="avatar md" style="display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800">{{ conversation.display_title|first|upper }}</div>
+        {% else %}
+          <img src="{{ other.profile.avatar_url }}" class="avatar md" alt="">
+        {% endif %}
+        <div class="grow">
+          <div style="font-weight:700">{{ conversation.display_title }}</div>
+          <div class="tiny faint" data-presence>{% if other and other.is_online %}Online{% else %}{{ conversation.participants.count }} members{% endif %}</div>
+        </div>
+      </div>
+
+      <div class="chat-body" data-chat-body="{{ conversation.pk }}">
+        {% for m in messages %}
+        <div class="msg {% if m.sender == user %}mine{% else %}theirs{% endif %}" data-msg="{{ m.pk }}">
+          {% if m.reply_to %}<div class="reply-quote">{{ m.reply_to.sender.display }}: {{ m.reply_to.body|truncatechars:60 }}</div>{% endif %}
+          {% if conversation.kind == 'group' and m.sender != user %}<div class="tiny" style="opacity:.75;font-weight:700">{{ m.sender.display }}</div>{% endif %}
+          <div>{{ m.body|linebreaksbr }}</div>
+          {% if m.attachment %}<a href="{{ m.attachment.url }}" target="_blank" class="small" style="text-decoration:underline">📎 Attachment</a>{% endif %}
+          <span class="time">{{ m.created_at|date:"H:i" }}{% if m.is_edited %} · edited{% endif %}</span>
+        </div>
+        {% empty %}
+        <div class="empty" style="margin:auto">
+          <p class="small">No messages yet — say hello 👋</p>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="typing-indicator" data-typing></div>
+
+      <form class="chat-input" data-chat-form enctype="multipart/form-data">
+        {% csrf_token %}
+        <label class="icon-btn" style="cursor:pointer" title="Attach file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.5 12.5 21a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7"/></svg>
+          <input type="file" name="attachment" class="hidden">
+        </label>
+        <textarea name="body" rows="1" placeholder="Write a message…" maxlength="4000"></textarea>
+        <button type="submit" class="btn btn-primary" style="height:44px;width:44px;padding:0;border-radius:50%">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:19px;height:19px"><path d="m22 2-7 20-4-9-9-4z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

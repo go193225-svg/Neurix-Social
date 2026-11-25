@@ -1,0 +1,12 @@
+<div class="card pad">
+  <div class="card-title">Admin</div>
+  <a href="{% url 'dashboard:overview' %}" class="rail-link {% if request.resolver_match.url_name == 'overview' %}active{% endif %}">Overview</a>
+  <a href="{% url 'dashboard:users' %}" class="rail-link {% if request.resolver_match.url_name == 'users' %}active{% endif %}">Users</a>
+  <a href="{% url 'dashboard:posts' %}" class="rail-link {% if request.resolver_match.url_name == 'posts' %}active{% endif %}">Posts</a>
+  <a href="{% url 'dashboard:reports' %}" class="rail-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">Reports</a>
+  <a href="{% url 'dashboard:groups' %}" class="rail-link {% if request.resolver_match.url_name == 'groups' %}active{% endif %}">Groups</a>
+  <a href="{% url 'dashboard:pages' %}" class="rail-link {% if request.resolver_match.url_name == 'pages' %}active{% endif %}">Pages</a>
+  {% if user.is_owner %}<a href="{% url 'dashboard:settings' %}" class="rail-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}">Platform settings</a>{% endif %}
+  <div class="divider"></div>
+  <a href="{% url 'feed:home' %}" class="rail-link">← Back to site</a>
+</div>

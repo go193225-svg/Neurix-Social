@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Create story — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">Create a story</h2>
+    <form method="post" enctype="multipart/form-data" class="card pad">
+      {% csrf_token %}
+      <div class="field"><label>Image or video</label><input type="file" name="file" accept="image/*,video/*" class="input" required></div>
+      <div class="field"><label>Caption</label><input type="text" name="caption" class="input" maxlength="300"></div>
+      <div class="field">
+        <label>Privacy</label>
+        <select name="privacy" class="select">
+          <option value="public">Public</option>
+          <option value="friends">Friends</option>
+          <option value="private">Only me</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">Publish story</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

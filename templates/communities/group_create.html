@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Create group — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">Create a group</h2>
+    <form method="post" enctype="multipart/form-data" class="card pad">
+      {% csrf_token %}
+      <div class="field"><label>Group name</label><input type="text" name="name" class="input" required maxlength="120"></div>
+      <div class="field"><label>Description</label><textarea name="description" class="input" rows="3" maxlength="1000"></textarea></div>
+      <div class="field"><label>Group rules</label><textarea name="rules" class="input" rows="3" maxlength="2000" placeholder="One rule per line…"></textarea></div>
+      <div class="field"><label>Cover image</label><input type="file" name="cover" accept="image/*" class="input"></div>
+      <div class="field">
+        <label>Privacy</label>
+        <select name="privacy" class="select">
+          <option value="public">Public — anyone can join</option>
+          <option value="private">Private — members only</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">Create group</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

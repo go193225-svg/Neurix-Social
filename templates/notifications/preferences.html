@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Notification preferences — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">Notification preferences</h2>
+    <form method="post" class="card pad">
+      {% csrf_token %}
+      <label class="checkbox mb-2"><input type="checkbox" name="likes" {% if prefs.likes %}checked{% endif %}> <span>Likes and reactions</span></label>
+      <label class="checkbox mb-2"><input type="checkbox" name="comments" {% if prefs.comments %}checked{% endif %}> <span>Comments and replies</span></label>
+      <label class="checkbox mb-2"><input type="checkbox" name="follows" {% if prefs.follows %}checked{% endif %}> <span>New followers</span></label>
+      <label class="checkbox mb-2"><input type="checkbox" name="messages" {% if prefs.messages %}checked{% endif %}> <span>Direct messages</span></label>
+      <label class="checkbox mb-2"><input type="checkbox" name="stories" {% if prefs.stories %}checked{% endif %}> <span>Story reactions</span></label>
+      <label class="checkbox mb-3"><input type="checkbox" name="email_digest" {% if prefs.email_digest %}checked{% endif %}> <span>Email digest</span></label>
+      <button class="btn btn-primary">Save preferences</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

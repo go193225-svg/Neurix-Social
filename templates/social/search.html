@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Search — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <form method="get" class="mb-3">
+      <input type="search" name="q" value="{{ q }}" class="input" placeholder="Search people, posts, hashtags, groups, pages…" autofocus>
+    </form>
+
+    {% if q %}
+      <p class="muted small mb-2">Results for “{{ q }}”</p>
+
+      {% if people %}
+      <div class="card pad mb-2">
+        <div class="card-title">People</div>
+        {% for p in people %}
+        <div class="person">
+          <a href="{% url 'accounts:profile' p.username %}"><img src="{{ p.profile.avatar_url }}" class="avatar md" alt=""></a>
+          <div class="who">
+            <a href="{% url 'accounts:profile' p.username %}" class="name">{{ p.display }}</a>
+            <div class="sub">@{{ p.username }}</div>
+          </div>
+          <a href="{% url 'accounts:profile' p.username %}" class="btn btn-sm">View</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if tags %}
+      <div class="card pad mb-2">
+        <div class="card-title">Hashtags</div>
+        <div class="row wrap">
+          {% for t in tags %}
+            <a href="{% url 'feed:hashtag' t.name %}" class="pill purple">#{{ t.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if groups %}
+      <div class="card pad mb-2">
+        <div class="card-title">Groups</div>
+        {% for g in groups %}
+          <a href="{% url 'communities:group_detail' g.slug %}" class="rail-link">{{ g.name }} <span class="count">{{ g.member_count }}</span></a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if pages %}
+      <div class="card pad mb-2">
+        <div class="card-title">Pages</div>
+        {% for p in pages %}
+          <a href="{% url 'communities:page_detail' p.slug %}" class="rail-link">{{ p.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if posts %}
+      <div class="card-title" style="padding-left:4px">Posts</div>
+      {% for post in posts %}
+        {% include "partials/_post_card.html" with post=post %}
+      {% endfor %}
+      {% endif %}
+
+      {% if not people and not tags and not groups and not pages and not posts %}
+        <div class="card empty">
+          <h3>No results</h3>
+          <p class="small">Try a different name, keyword or hashtag.</p>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="card empty">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+        <h3>Search NEURIX</h3>
+        <p class="small">Find people, posts, hashtags, groups and pages.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

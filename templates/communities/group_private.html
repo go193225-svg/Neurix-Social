@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ group.name }} — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <div class="card empty">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h2>{{ group.name }}</h2>
+      <p class="small">This is a private group. Join to see its posts and members.</p>
+      <form method="post" action="{% url 'communities:group_join' group.slug %}">
+        {% csrf_token %}<button class="btn btn-primary">Join group</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

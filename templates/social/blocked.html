@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Blocked users — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">Blocked users</h2>
+    <div class="card pad">
+      {% for b in blocks %}
+      <div class="person">
+        <img src="{{ b.blocked.profile.avatar_url }}" class="avatar md" alt="">
+        <div class="who">
+          <div class="name">{{ b.blocked.display }}</div>
+          <div class="sub">@{{ b.blocked.username }}</div>
+        </div>
+        <form method="post" action="{% url 'social:unblock' b.blocked.username %}">
+          {% csrf_token %}<button class="btn btn-sm">Unblock</button>
+        </form>
+      </div>
+      {% empty %}
+      <p class="small faint mb-0">You haven't blocked anyone.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

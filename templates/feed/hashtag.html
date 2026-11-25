@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}#{{ tag.name }} — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <div class="card pad mb-2">
+      <h2 class="mb-1">#{{ tag.name }}</h2>
+      <p class="muted small mb-0">{{ page_obj.paginator.count }} public post{{ page_obj.paginator.count|pluralize }}</p>
+    </div>
+    <div data-feed>
+      {% include "feed/_post_list.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}

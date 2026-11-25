@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Platform settings — Admin{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout two">
+    <aside class="rail-left sticky">{% include "dashboard/_nav.html" %}</aside>
+    <main>
+      <h2 class="mb-2">Platform settings</h2>
+      <div class="card pad mb-2">
+        <div class="card-title">Owner</div>
+        <p class="small muted mb-1">The owner role is protected at the model level: it can only be held by a superuser and can never be granted through any public form or API.</p>
+        <div class="row wrap" style="gap:8px">
+          <span class="pill purple">MALIK HAFEEZ</span>
+          <span class="pill ok">Owner role locked</span>
+        </div>
+      </div>
+      <div class="card pad">
+        <div class="card-title">Environment</div>
+        <p class="small muted mb-0">Secrets are read from environment variables only — never committed to source. See <span class="mono">.env.example</span> for the full list of supported settings.</p>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

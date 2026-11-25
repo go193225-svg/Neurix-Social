@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Story viewers — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <div class="row between mb-2">
+      <h2 class="mb-0">Story viewers</h2>
+      <a href="{% url 'stories:view' story.pk %}" class="btn btn-ghost btn-sm">Back to story</a>
+    </div>
+    <div class="card pad">
+      <p class="small muted">{{ viewers|length }} view{{ viewers|length|pluralize }} · {{ story.views.count }} total</p>
+      {% for v in viewers %}
+      <div class="person">
+        <img src="{{ v.viewer.profile.avatar_url }}" class="avatar md" alt="">
+        <div class="who">
+          <a href="{% url 'accounts:profile' v.viewer.username %}" class="name">{{ v.viewer.display }}</a>
+          <div class="sub">{{ v.created_at|naturaltime }}</div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="small faint mb-0">No views yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Groups — Admin{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout two">
+    <aside class="rail-left sticky">{% include "dashboard/_nav.html" %}</aside>
+    <main>
+      <h2 class="mb-2">Group management</h2>
+      <div class="card pad">
+        <table class="data">
+          <thead><tr><th>Group</th><th>Owner</th><th>Members</th><th>Privacy</th><th>Actions</th></tr></thead>
+          <tbody>
+          {% for g in groups %}
+            <tr>
+              <td><a href="{% url 'communities:group_detail' g.slug %}">{{ g.name }}</a></td>
+              <td class="muted">{{ g.owner.username }}</td>
+              <td class="muted">{{ g.members }}</td>
+              <td><span class="pill {% if g.privacy == 'private' %}warn{% else %}ok{% endif %}">{{ g.get_privacy_display }}</span></td>
+              <td>
+                <form method="post" action="{% url 'dashboard:delete_group' g.pk %}" data-confirm="Delete this group permanently?">{% csrf_token %}
+                  <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

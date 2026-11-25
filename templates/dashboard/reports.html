@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Reports — Admin{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout two">
+    <aside class="rail-left sticky">{% include "dashboard/_nav.html" %}</aside>
+    <main>
+      <h2 class="mb-2">Reports</h2>
+      <div class="tabs">
+        <a class="tab {% if status == 'open' %}active{% endif %}" href="?status=open">Open</a>
+        <a class="tab {% if status == 'reviewing' %}active{% endif %}" href="?status=reviewing">Reviewing</a>
+        <a class="tab {% if status == 'resolved' %}active{% endif %}" href="?status=resolved">Resolved</a>
+        <a class="tab {% if status == 'dismissed' %}active{% endif %}" href="?status=dismissed">Dismissed</a>
+      </div>
+      <div class="card pad">
+        {% for r in reports %}
+        <div style="padding:14px 0;border-bottom:1px solid var(--border)">
+          <div class="row between wrap mb-1">
+            <div>
+              <span class="pill warn">{{ r.get_reason_display }}</span>
+              <span class="small muted">reported by {{ r.reporter.username }} · {{ r.created_at|naturaltime }}</span>
+            </div>
+            <span class="pill">{{ r.get_status_display }}</span>
+          </div>
+          {% if r.post %}
+            <div class="small mb-1">Post: <a href="{% url 'feed:post_detail' r.post.pk %}" style="color:var(--purple-bright)">{{ r.post.content|default:"[media]"|truncatechars:100 }}</a></div>
+          {% endif %}
+          {% if r.details %}<div class="small muted mb-1">“{{ r.details }}”</div>{% endif %}
+          <div class="row wrap" style="gap:8px">
+            <form method="post" action="{% url 'dashboard:resolve_report' r.pk %}">{% csrf_token %}
+              <input type="hidden" name="action" value="resolved"><button class="btn btn-sm">Mark resolved</button>
+            </form>
+            {% if r.post %}
+            <form method="post" action="{% url 'dashboard:resolve_report' r.pk %}" data-confirm="Remove the reported post?">{% csrf_token %}
+              <input type="hidden" name="action" value="delete_post"><button class="btn btn-sm btn-danger">Remove post</button>
+            </form>
+            {% endif %}
+            <form method="post" action="{% url 'dashboard:resolve_report' r.pk %}">{% csrf_token %}
+              <input type="hidden" name="action" value="dismissed"><button class="btn btn-sm btn-ghost">Dismiss</button>
+            </form>
+          </div>
+        </div>
+        {% empty %}
+        <p class="small faint mb-0">No reports in this category.</p>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Admin — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout two">
+    <aside class="rail-left sticky">{% include "dashboard/_nav.html" %}</aside>
+    <main>
+      <div class="row between mb-2">
+        <div>
+          <h2 class="mb-0">Platform overview</h2>
+          <p class="small muted mb-0">Owner: MALIK HAFEEZ</p>
+        </div>
+        <span class="pill purple">{% if user.is_owner %}OWNER{% else %}STAFF{% endif %}</span>
+      </div>
+
+      <div class="stat-grid mb-2">
+        <div class="card stat-card"><div class="k">Total users</div><div class="v">{{ stats.total_users }}</div><div class="d">+{{ stats.new_users_week }} this week</div></div>
+        <div class="card stat-card"><div class="k">Active now</div><div class="v">{{ stats.active_users }}</div><div class="d">last 15 minutes</div></div>
+        <div class="card stat-card"><div class="k">Posts</div><div class="v">{{ stats.total_posts }}</div><div class="d">+{{ stats.posts_week }} this week</div></div>
+        <div class="card stat-card"><div class="k">Open reports</div><div class="v">{{ stats.open_reports }}</div><div class="d">needs review</div></div>
+        <div class="card stat-card"><div class="k">Groups</div><div class="v">{{ stats.total_groups }}</div></div>
+        <div class="card stat-card"><div class="k">Pages</div><div class="v">{{ stats.total_pages }}</div></div>
+        <div class="card stat-card"><div class="k">Messages</div><div class="v">{{ stats.total_messages }}</div></div>
+        <div class="card stat-card"><div class="k">Active stories</div><div class="v">{{ stats.active_stories }}</div></div>
+      </div>
+
+      <div class="card pad mb-2">
+        <div class="row between mb-1"><div class="card-title mb-0">Recent registrations</div><a href="{% url 'dashboard:users' %}" class="small" style="color:var(--purple-bright)">All users →</a></div>
+        <table class="data">
+          <thead><tr><th>User</th><th>Email</th><th>Joined</th><th>Status</th></tr></thead>
+          <tbody>
+          {% for u in recent_users %}
+            <tr>
+              <td><a href="{% url 'accounts:profile' u.username %}">{{ u.display }}</a></td>
+              <td class="muted">{{ u.email }}</td>
+              <td class="muted">{{ u.date_joined|naturaltime }}</td>
+              <td>{% if u.is_owner %}<span class="pill purple">Owner</span>{% elif u.is_active %}<span class="pill ok">Active</span>{% else %}<span class="pill bad">Suspended</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card pad">
+        <div class="row between mb-1"><div class="card-title mb-0">Latest reports</div><a href="{% url 'dashboard:reports' %}" class="small" style="color:var(--purple-bright)">All reports →</a></div>
+        {% for r in recent_reports %}
+          <div class="person">
+            <div class="who">
+              <div class="name">{{ r.get_reason_display }} <span class="tiny faint">· by {{ r.reporter.username }}</span></div>
+              <div class="sub">{% if r.post %}Post #{{ r.post.pk }}{% else %}User report{% endif %} · {{ r.created_at|naturaltime }}</div>
+            </div>
+            <span class="pill {% if r.status == 'open' %}warn{% elif r.status == 'resolved' %}ok{% else %}{% endif %}">{{ r.get_status_display }}</span>
+          </div>
+        {% empty %}
+          <p class="small faint mb-0">No reports — the platform is clean.</p>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

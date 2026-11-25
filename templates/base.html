@@ -1,0 +1,99 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08080D">
+  <title>{% block title %}NEURIX Social — Connect. Share. Discover.{% endblock %}</title>
+  <meta name="description" content="NEURIX Social — a premium social network. Connect. Share. Discover.">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/neurix.css' %}">
+  <link rel="stylesheet" href="{% static 'css/refine.css' %}">
+  <link rel="stylesheet" href="{% static 'css/refine2.css' %}">
+  <link rel="stylesheet" href="{% static 'css/refine3.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+{% if user.is_authenticated %}
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="{% url 'feed:home' %}" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 18V6l8 12 8-12v12"/>
+        </svg>
+      </span>
+      <span class="brand-name">NEURIX</span>
+    </a>
+
+    <form class="nav-search" action="{% url 'social:search' %}" method="get" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" name="q" placeholder="Search people, posts, tags…" value="{{ request.GET.q|default:'' }}" aria-label="Search">
+    </form>
+
+    <div class="nav-actions">
+      <a href="{% url 'feed:explore' %}" class="icon-btn" title="Explore">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+      </a>
+      <a href="{% url 'social:friends' %}" class="icon-btn" title="Friends">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17 8h4M19 6v4"/></svg>
+      </a>
+      <a href="{% url 'messaging:inbox' %}" class="icon-btn" title="Messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>
+        {% if unread_messages %}<span class="badge-dot">{{ unread_messages }}</span>{% endif %}
+      </a>
+      <a href="{% url 'notifications:list' %}" class="icon-btn" title="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="badge-dot {% if not unread_notifications %}hidden{% endif %}" data-notif-badge>{{ unread_notifications }}</span>
+      </a>
+      <button class="icon-btn" data-theme-toggle title="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a href="{% url 'accounts:profile' user.username %}" title="Your profile">
+        <img src="{{ user.profile.avatar_url }}" alt="{{ user.display }}" class="avatar sm">
+      </a>
+    </div>
+  </div>
+</nav>
+{% endif %}
+
+{% if messages %}
+<div class="alerts">
+  {% for m in messages %}
+    <div class="alert {{ m.tags }}">{{ m }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block body %}{% endblock %}
+
+{% if user.is_authenticated %}
+<nav class="mobile-nav">
+  <a href="{% url 'feed:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>
+  </a>
+  <a href="{% url 'feed:explore' %}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+  </a>
+  <a href="{% url 'feed:home' %}" data-modal-open="#compose-modal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+  </a>
+  <a href="{% url 'messaging:inbox' %}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>
+  </a>
+  <a href="{% url 'accounts:profile' user.username %}">
+    <img src="{{ user.profile.avatar_url }}" alt="" class="avatar sm">
+  </a>
+</nav>
+{% endif %}
+
+<script>
+  window.NX_USER_ID = {% if user.is_authenticated %}{{ user.pk }}{% else %}null{% endif %};
+</script>
+<script src="{% static 'js/neurix.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

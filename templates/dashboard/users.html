@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Users — Admin{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout two">
+    <aside class="rail-left sticky">{% include "dashboard/_nav.html" %}</aside>
+    <main>
+      <h2 class="mb-2">User management</h2>
+      <form method="get" class="mb-2"><input type="search" name="q" value="{{ q }}" class="input" placeholder="Search by username or email…"></form>
+      <div class="card pad">
+        <table class="data">
+          <thead><tr><th>User</th><th>Email</th><th>Joined</th><th>Role</th><th>Actions</th></tr></thead>
+          <tbody>
+          {% for u in users %}
+            <tr>
+              <td><a href="{% url 'accounts:profile' u.username %}">{{ u.display }}</a><div class="tiny faint">@{{ u.username }}</div></td>
+              <td class="muted">{{ u.email }}</td>
+              <td class="muted">{{ u.date_joined|date:"M d, Y" }}</td>
+              <td>
+                {% if u.is_owner %}<span class="pill purple">Owner</span>
+                {% elif u.is_staff %}<span class="pill ok">Staff</span>
+                {% else %}<span class="pill">Member</span>{% endif %}
+                {% if not u.is_active %}<span class="pill bad">Suspended</span>{% endif %}
+              </td>
+              <td>
+                <div class="row" style="gap:6px">
+                  {% if not u.is_owner %}
+                  <form method="post" action="{% url 'dashboard:toggle_user_active' u.pk %}">{% csrf_token %}
+                    <button class="btn btn-sm">{% if u.is_active %}Suspend{% else %}Activate{% endif %}</button>
+                  </form>
+                  {% if user.is_owner %}
+                  <form method="post" action="{% url 'dashboard:toggle_user_staff' u.pk %}">{% csrf_token %}
+                    <button class="btn btn-sm">{% if u.is_staff %}Revoke staff{% else %}Make staff{% endif %}</button>
+                  </form>
+                  {% endif %}
+                  {% else %}
+                  <span class="tiny faint">Protected</span>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q }}{% endif %}" class="btn btn-ghost btn-block mt-2">Next page</a>{% endif %}
+    </main>
+  </div>
+</div>
+{% endblock %}

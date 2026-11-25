@@ -1,0 +1,125 @@
+/* ============================================================
+   NEURIX Social — Refinement layer 2 (micro-alignment)
+   ============================================================ */
+
+/* --- Sidebar: optical centring, uniform tracking --- */
+.rail-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  height: 44px;
+  min-height: 44px;
+  line-height: 1;
+}
+.rail-link svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: block;
+  margin: 0;
+}
+.rail-link > span:not(.count) {
+  display: block;
+  line-height: 20px;
+  font-size: .92rem;
+  transform: translateY(-0.5px);
+}
+.rail-link .count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 6px;
+  line-height: 1;
+  font-size: .72rem;
+  transform: translateY(-0.5px);
+}
+
+/* --- Post action bar: one shared baseline for every action --- */
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  line-height: 1;
+  padding: 0 6px;
+}
+.act svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: block;
+  margin: 0;
+  transform: translateY(0);
+}
+.act span {
+  display: block;
+  line-height: 1;
+  font-size: .87rem;
+  transform: translateY(0);
+}
+
+/* --- Comment input: true vertical centring --- */
+.comment-form { align-items: center; }
+.comment-form textarea {
+  min-height: 42px;
+  height: 42px;
+  padding: 0 16px;
+  line-height: 40px;
+  display: block;
+}
+.comment-form textarea::placeholder { line-height: 40px; }
+
+/* --- Avatars: silhouette edge on dark surfaces --- */
+.avatar {
+  box-shadow: 0 0 0 1px rgba(255,255,255,.10);
+}
+[data-theme="light"] .avatar {
+  box-shadow: 0 0 0 1px rgba(20,10,50,.10);
+}
+
+/* --- Pills / count badges: optical centring --- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 10px;
+  line-height: 1;
+  font-size: .72rem;
+}
+.pill > * { line-height: 1; }
+
+/* --- Trending tag rows: aligned counts --- */
+.tag-row, .trend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+.tag-row .count, .trend-row .count {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* --- Nav icon buttons: consistent optical size --- */
+.icon-btn svg { width: 19px; height: 19px; }

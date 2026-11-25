@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Settings — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">Settings</h2>
+
+    <div class="card pad mb-2">
+      <div class="card-title">Account</div>
+      <div class="row between wrap">
+        <div>
+          <div style="font-weight:700">{{ user.display }}</div>
+          <div class="small muted">@{{ user.username }} · {{ user.email }}</div>
+          <div class="mt-1">
+            {% if user.email_verified %}
+              <span class="pill ok">✓ Email verified</span>
+            {% else %}
+              <span class="pill warn">Email not verified</span>
+              <a href="{% url 'accounts:resend_verification' %}" class="small" style="color:var(--purple-bright);margin-left:8px">Resend link</a>
+            {% endif %}
+          </div>
+        </div>
+        <a href="{% url 'accounts:edit_profile' %}" class="btn btn-sm">Edit profile</a>
+      </div>
+    </div>
+
+    <div class="card pad mb-2">
+      <div class="card-title">Privacy</div>
+      <div class="row between wrap">
+        <div>
+          <div style="font-weight:700">{% if user.profile.is_private %}Private account{% else %}Public account{% endif %}</div>
+          <div class="small muted">{% if user.profile.is_private %}Only followers can see your posts.{% else %}Anyone can see your public posts.{% endif %}</div>
+        </div>
+        <form method="post" action="{% url 'accounts:toggle_privacy' %}">
+          {% csrf_token %}
+          <button class="btn btn-sm">{% if user.profile.is_private %}Make public{% else %}Make private{% endif %}</button>
+        </form>
+      </div>
+      <div class="divider"></div>
+      <a href="{% url 'social:blocked' %}" class="rail-link" style="padding:8px 0">Blocked users</a>
+      <a href="{% url 'notifications:preferences' %}" class="rail-link" style="padding:8px 0">Notification preferences</a>
+    </div>
+
+    <div class="card pad mb-2">
+      <div class="card-title">Appearance</div>
+      <div class="row between">
+        <div>
+          <div style="font-weight:700">Theme</div>
+          <div class="small muted">Dark mode is the default NEURIX experience.</div>
+        </div>
+        <button class="btn btn-sm" data-theme-toggle>Toggle light / dark</button>
+      </div>
+    </div>
+
+    <div class="card pad" style="border-color:rgba(255,90,110,.3)">
+      <div class="card-title" style="color:#FF7A8A">Danger zone</div>
+      <p class="small muted">Deleting your account permanently removes your profile, posts, messages and connections. This cannot be undone.</p>
+      <form method="post" action="{% url 'accounts:delete_account' %}" data-confirm="Permanently delete your account? This cannot be undone.">
+        {% csrf_token %}
+        <div class="field">
+          <label>Confirm with your password</label>
+          <input type="password" name="password" class="input" required placeholder="Your password">
+        </div>
+        <button class="btn btn-danger">Delete my account</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

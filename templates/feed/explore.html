@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Explore — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout two">
+    <aside class="rail-left sticky">
+      <div class="card pad">
+        <div class="card-title">Discover</div>
+        <a href="{% url 'feed:home' %}" class="rail-link">Home feed</a>
+        <a href="{% url 'feed:explore' %}" class="rail-link active">Explore</a>
+        <a href="{% url 'feed:reels' %}" class="rail-link">Reels</a>
+        <a href="{% url 'social:suggestions' %}" class="rail-link">People</a>
+        <a href="{% url 'communities:groups' %}" class="rail-link">Groups</a>
+        <a href="{% url 'communities:pages' %}" class="rail-link">Pages</a>
+      </div>
+    </aside>
+    <main>
+      <h2 class="mb-2">Explore</h2>
+      <p class="muted small mb-3">The most engaging public posts across NEURIX right now.</p>
+      <div data-feed>
+        {% include "feed/_post_list.html" %}
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

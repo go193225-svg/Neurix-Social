@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — NEURIX Social{% endblock %}
+{% block body %}
+<div class="shell">
+  <div class="layout narrow">
+    <h2 class="mb-2">{{ title }}</h2>
+    <div class="card pad">
+      {% for p in people %}
+      <div class="person">
+        <a href="{% url 'accounts:profile' p.username %}"><img src="{{ p.profile.avatar_url }}" class="avatar md" alt=""></a>
+        <div class="who">
+          <a href="{% url 'accounts:profile' p.username %}" class="name">{{ p.display }}</a>
+          <div class="sub">@{{ p.username }}{% if p.is_online %} · <span style="color:#5BE0A0">online</span>{% endif %}</div>
+        </div>
+        <a href="{% url 'accounts:profile' p.username %}" class="btn btn-sm">View</a>
+      </div>
+      {% empty %}
+      <p class="small faint mb-0">Nobody here yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
