@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Settings | NEURIX Social{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; margin: 30px auto; padding: 20px;">
+
+    <h1>Settings</h1>
+    <p>Manage your NEURIX Social account.</p>
+
+    <!-- Account Settings -->
+    <div class="card" style="padding: 20px; margin-bottom: 20px;">
+        <h2>Account Settings</h2>
+
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+
+        <a href="{% url 'accounts:edit_profile' %}" class="btn btn-primary">
+            Edit Profile
+        </a>
+    </div>
+
+    <!-- Privacy Settings -->
+    <div class="card" style="padding: 20px; margin-bottom: 20px;">
+        <h2>Privacy</h2>
+        <p>Current status:
+            {% if request.user.profile.is_private %}
+                Private Account
+            {% else %}
+                Public Account
+            {% endif %}
+        </p>
+
+        <form method="POST" action="{% url 'accounts:toggle_privacy' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">
+                Change Privacy
+            </button>
+        </form>
+    </div>
+
+    <!-- Download App -->
+    <div class="card" style="padding: 20px; margin-bottom: 20px;">
+        <h2>Download NEURIX App</h2>
+        <p>Install NEURIX Social on your Android phone.</p>
+
+        <a href="https://github.com/go193225-svg/Neurix-Social/releases/download/v1.0.0/app-release.apk"
+           class="btn btn-primary"
+           download>
+            ↓ Download Android App
+        </a>
+    </div>
+
+    <!-- Delete Account -->
+    <div class="card" style="padding: 20px; margin-bottom: 20px;">
+        <h2>Delete Account</h2>
+        <p>This action permanently deletes your account.</p>
+
+        <form method="POST" action="{% url 'accounts:delete_account' %}">
+            {% csrf_token %}
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+            <button type="submit" class="btn btn-danger">
+                Delete My Account
+            </button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}
